@@ -1,0 +1,17 @@
+name: Monday Trivia Generator
+
+on:
+  schedule:
+    # This runs at 00:00 every Monday (UTC)
+    - cron: '0 0 * * 1'
+  workflow_dispatch: # This allows you to click a button to test it manually!
+
+jobs:
+  ping_supabase:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call Supabase Edge Function
+        run: |
+          curl -X POST "https://xzqjthbiiveybpoaxzfz.functions.supabase.co/v1/trivia-genaretor" \
+          -H "Authorization: Bearer ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}" \
+          -H "Content-Type: application/json"
